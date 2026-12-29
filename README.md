@@ -6,12 +6,12 @@
 
 *Recorded from the live view, at about 9 times real time. [Fly it yourself](#fly-it-live).*
 
-<!-- story:start sources=d7643e6c3dfb body=3ccc82aaede3 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=9873bf333fc0 body=026e0773e495 - generated from deck/deck.json; edit that and build the deck again -->
 **Satellite Attitude Control: Effect of the Turn Rate.** One Dyad model of the satellite, its sensors and its flight software.
 
 ## Problem
 
-The satellite turned faster than its star tracker permits. Above 4.01°/s, the star tracker cannot measure direction. After 5 s without a measurement, the flight software stops the turn. A lower turn rate prevents the stop, but increases the time of the turn.
+The satellite turned too fast for its camera (the star tracker). Above 4.01°/s, the star tracker cannot measure direction. After 5 s without a measurement, the flight software stops the turn. A lower turn rate prevents the stop, but the turn takes more time.
 
 `t_turn = θ / ω_max + ω_max / α`
 
@@ -19,11 +19,11 @@ Time t_turn, angle θ, turn rate limit ω_max and acceleration α. The equation 
 
 **Significance**
 
-- **Loss of direction.** Without the star tracker, the software uses only the gyro. The error of its direction estimate increases with time.
+- **Loss of direction.** Without the star tracker, the software uses only the gyro, which measures turn rate. The error of the calculated direction increases with time.
 - **Propellant.** Each stop and each new start uses propellant from a fixed supply.
 - **Late discovery.** A test of the turn alone does not show the stop. The sensor and the software cause it together.
 
-**Requirement:** Of the limits 2, 3, 4 and 5°/s, the shortest 153° turn that stays below 4.01°/s and has no stop. Random missions meet all six mission limits.
+**Requirement:** Select the turn rate limit (2, 3, 4 or 5°/s) with the shortest 153° turn, below 4.01°/s and with no stop. Random missions meet six limits.
 
 ## Model and analyses
 
@@ -37,7 +37,7 @@ Time t_turn, angle θ, turn rate limit ω_max and acceleration α. The equation 
 
 1. **Turn rate study:** A 153° turn with a limit of 2, 3, 4 and 5°/s, and 200 random missions for each limit.
 2. **Standard mission:** A 52° turn with a limit of 2°/s, with and without a loss of the star tracker.
-3. **Random missions:** 1,000 missions with a limit of 3°/s, flown by the C code.
+3. **Random missions:** 1,000 missions at 3°/s, flown by the C code, with random mass, sensor errors and release.
 4. **Free rotation:** Comparison with the exact solution for 10 minutes.
 
 ## Live demonstration
