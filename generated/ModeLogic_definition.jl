@@ -177,12 +177,12 @@ brings the craft to rest before it slews again.
   __constants = Any[]
 
   ### Components
-  # Subcomponent pointing of type SatelliteGNC.AttitudeError
+  # Subcomponent pointing of type SatelliteGNCDemo.AttitudeError
   __sub_pointing_overrides = __pop_subcomponent_overrides!(__overrides, "pointing")
-  push!(__systems, @named pointing = SatelliteGNC.AttitudeError(; __overrides = __sub_pointing_overrides))
-  # Subcomponent change of type SatelliteGNC.AttitudeError
+  push!(__systems, @named pointing = SatelliteGNCDemo.AttitudeError(; __overrides = __sub_pointing_overrides))
+  # Subcomponent change of type SatelliteGNCDemo.AttitudeError
   __sub_change_overrides = __pop_subcomponent_overrides!(__overrides, "change")
-  push!(__systems, @named change = SatelliteGNC.AttitudeError(; __overrides = __sub_change_overrides))
+  push!(__systems, @named change = SatelliteGNCDemo.AttitudeError(; __overrides = __sub_change_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

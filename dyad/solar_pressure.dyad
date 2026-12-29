@@ -94,7 +94,7 @@ relations
   torque[3] = arm[1] * force[2] - arm[2] * force[1]
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/SolarPressure.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/SolarPressure.svg"},
     "labels": [
       {
         "label": "$(instance)",

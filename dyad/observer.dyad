@@ -119,7 +119,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/LuenbergerObserver.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/LuenbergerObserver.svg"},
     "labels": [
       {
         "label": "$(instance)",

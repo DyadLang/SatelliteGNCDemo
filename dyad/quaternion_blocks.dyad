@@ -79,7 +79,7 @@ relations
   y[4] = a[4] * b[4] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/QuaternionProduct.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/QuaternionProduct.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -257,7 +257,7 @@ relations
   }
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/AttitudeError.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/AttitudeError.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -332,7 +332,7 @@ relations
   y[4] = cos(turn / 2)
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/RotationQuaternion.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/RotationQuaternion.svg"},
     "labels": [
       {
         "label": "$(instance)",

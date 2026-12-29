@@ -232,27 +232,27 @@ attitude and the gyro's slowly drifting bias.
   __constants = Any[]
 
   ### Components
-  # Subcomponent step of type SatelliteGNC.RotationQuaternion
+  # Subcomponent step of type SatelliteGNCDemo.RotationQuaternion
   __sub_step_overrides = __pop_subcomponent_overrides!(__overrides, "step")
-  push!(__systems, @named step = SatelliteGNC.RotationQuaternion(; __overrides = __sub_step_overrides))
-  # Subcomponent predict of type SatelliteGNC.QuaternionProduct
+  push!(__systems, @named step = SatelliteGNCDemo.RotationQuaternion(; __overrides = __sub_step_overrides))
+  # Subcomponent predict of type SatelliteGNCDemo.QuaternionProduct
   __sub_predict_overrides = __pop_subcomponent_overrides!(__overrides, "predict")
-  push!(__systems, @named predict = SatelliteGNC.QuaternionProduct(; __overrides = __sub_predict_overrides))
-  # Subcomponent latency of type SatelliteGNC.RotationQuaternion
+  push!(__systems, @named predict = SatelliteGNCDemo.QuaternionProduct(; __overrides = __sub_predict_overrides))
+  # Subcomponent latency of type SatelliteGNCDemo.RotationQuaternion
   __sub_latency_overrides = __pop_subcomponent_overrides!(__overrides, "latency")
-  push!(__systems, @named latency = SatelliteGNC.RotationQuaternion(; __overrides = __sub_latency_overrides))
-  # Subcomponent measured of type SatelliteGNC.QuaternionProduct
+  push!(__systems, @named latency = SatelliteGNCDemo.RotationQuaternion(; __overrides = __sub_latency_overrides))
+  # Subcomponent measured of type SatelliteGNCDemo.QuaternionProduct
   __sub_measured_overrides = __pop_subcomponent_overrides!(__overrides, "measured")
-  push!(__systems, @named measured = SatelliteGNC.QuaternionProduct(; __overrides = __sub_measured_overrides))
-  # Subcomponent innovation of type SatelliteGNC.AttitudeError
+  push!(__systems, @named measured = SatelliteGNCDemo.QuaternionProduct(; __overrides = __sub_measured_overrides))
+  # Subcomponent innovation of type SatelliteGNCDemo.AttitudeError
   __sub_innovation_overrides = __pop_subcomponent_overrides!(__overrides, "innovation")
-  push!(__systems, @named innovation = SatelliteGNC.AttitudeError(; __overrides = __sub_innovation_overrides))
-  # Subcomponent nudge of type SatelliteGNC.RotationQuaternion
+  push!(__systems, @named innovation = SatelliteGNCDemo.AttitudeError(; __overrides = __sub_innovation_overrides))
+  # Subcomponent nudge of type SatelliteGNCDemo.RotationQuaternion
   __sub_nudge_overrides = __pop_subcomponent_overrides!(__overrides, "nudge")
-  push!(__systems, @named nudge = SatelliteGNC.RotationQuaternion(; __overrides = __sub_nudge_overrides))
-  # Subcomponent corrected of type SatelliteGNC.QuaternionProduct
+  push!(__systems, @named nudge = SatelliteGNCDemo.RotationQuaternion(; __overrides = __sub_nudge_overrides))
+  # Subcomponent corrected of type SatelliteGNCDemo.QuaternionProduct
   __sub_corrected_overrides = __pop_subcomponent_overrides!(__overrides, "corrected")
-  push!(__systems, @named corrected = SatelliteGNC.QuaternionProduct(; __overrides = __sub_corrected_overrides))
+  push!(__systems, @named corrected = SatelliteGNCDemo.QuaternionProduct(; __overrides = __sub_corrected_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

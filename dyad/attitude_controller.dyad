@@ -161,7 +161,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/AttitudeController.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/AttitudeController.svg"},
     "labels": [
       {
         "label": "$(instance)",

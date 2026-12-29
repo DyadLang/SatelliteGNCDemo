@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  SatelliteGNC.TestGeoOrbit,
-  "case1 for SatelliteGNC.TestGeoOrbit";
+  SatelliteGNCDemo.TestGeoOrbit,
+  "case1 for SatelliteGNCDemo.TestGeoOrbit";
   case_name="case1",
   component_stem="TestGeoOrbit",
   module_path=String[],

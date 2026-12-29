@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  SatelliteGNC.TestSatelliteOpenLoop,
-  "case1 for SatelliteGNC.TestSatelliteOpenLoop";
+  SatelliteGNCDemo.TestSatelliteOpenLoop,
+  "case1 for SatelliteGNCDemo.TestSatelliteOpenLoop";
   case_name="case1",
   component_stem="TestSatelliteOpenLoop",
   module_path=String[],

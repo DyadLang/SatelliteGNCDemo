@@ -1,4 +1,4 @@
-# SatelliteGNC
+# SatelliteGNCDemo
 
 <img src="./assets/icon.svg" width="96" align="right"/>
 
@@ -30,10 +30,10 @@ Built with [Dyad](https://help.juliahub.com/dyad).
    collection:
 
    ```sh
-   git clone https://github.com/DyadLang/SatelliteGNC.git
+   git clone https://github.com/DyadLang/SatelliteGNCDemo.git
    ```
 
-3. Open the `SatelliteGNC` folder in Dyad Studio. This demo needs Dyad 3.6.
+3. Open the `SatelliteGNCDemo` folder in Dyad Studio. This demo needs Dyad 3.6.
 
 For a quick tour first, download the [slides](./docs/demo-deck.html) and open them in a browser.
 
@@ -68,8 +68,8 @@ beside the real one, so the controller can damp a spin nobody measures.
 One of the last two flies each mission, chosen by `backend`.
 
 ```julia
-using SatelliteGNC
-using SatelliteGNC: Simulator, fly, disperse, verify
+using SatelliteGNCDemo
+using SatelliteGNCDemo: Simulator, fly, disperse, verify
 
 sim = Simulator(duration = 160.0)               # compiles the model and the C once
 verify(fly(sim))                                # the nominal satellite

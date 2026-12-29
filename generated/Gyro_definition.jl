@@ -83,9 +83,9 @@ that the flight software has to find for itself.
   __constants = Any[]
 
   ### Components
-  # Subcomponent sampler of type SatelliteGNC.SignalSampler
+  # Subcomponent sampler of type SatelliteGNCDemo.SignalSampler
   __sub_sampler_overrides = __pop_subcomponent_overrides!(__overrides, "sampler")
-  push!(__systems, @named sampler = SatelliteGNC.SignalSampler(; n=3, __symbol_overrides(__sub_sampler_overrides)...))
+  push!(__systems, @named sampler = SatelliteGNCDemo.SignalSampler(; n=3, __symbol_overrides(__sub_sampler_overrides)...))
   # Subcomponent noise of type DiscreteComponents.NormalNoise
   __sub_noise_overrides = __pop_subcomponent_overrides!(__overrides, "noise")
   noise = System[]

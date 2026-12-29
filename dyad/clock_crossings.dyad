@@ -53,7 +53,7 @@ external component SignalSampler@[input cont extends Continuous, input clk exten
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/SignalSampler.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/SignalSampler.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -123,7 +123,7 @@ external component SignalHold@[input clk extends Discrete, input cont extends Co
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/SignalHold.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/SignalHold.svg"},
     "labels": [
       {
         "label": "$(instance)",

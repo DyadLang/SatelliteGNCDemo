@@ -102,7 +102,7 @@ component GeoMission
   "What flies: `generated` for the C flight code, `model` for the Dyad blocks it is made from"
   structural parameter backend::String = "generated"
   "Attitude at release"
-  parameter attitude0::Real[4] = SatelliteGNC.attitude_quaternion(-0.4, 0.3, 0.9)
+  parameter attitude0::Real[4] = SatelliteGNCDemo.attitude_quaternion(-0.4, 0.3, 0.9)
   "Spin at release, body axes (rad/s)"
   parameter rate0::Real[3] = [0.03, -0.04, 0.05]
   "Start of a star tracker outage; never, by default"
@@ -207,7 +207,7 @@ relations
   }
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/GeoMission.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/GeoMission.svg"},
     "labels": [
       {
         "label": "$(instance)",

@@ -32,7 +32,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/ConstantTorque.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/ConstantTorque.svg"},
     "labels": [
       {
         "label": "$(instance)",

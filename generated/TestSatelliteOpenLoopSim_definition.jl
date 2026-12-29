@@ -124,9 +124,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type SatelliteGNC.TestSatelliteOpenLoop
+  # Subcomponent model of type SatelliteGNCDemo.TestSatelliteOpenLoop
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = SatelliteGNC.TestSatelliteOpenLoop(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = SatelliteGNCDemo.TestSatelliteOpenLoop(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -185,7 +185,7 @@ export TestSatelliteOpenLoopSim__System
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
   # A constant 0.1 N m about roll for 10 s, from rest: rate 0.1 rad/s, angle 0.5 rad.
-  var"model"::Union{Nothing, System} = SatelliteGNC.TestSatelliteOpenLoop(; name=:TestSatelliteOpenLoop)
+  var"model"::Union{Nothing, System} = SatelliteGNCDemo.TestSatelliteOpenLoop(; name=:TestSatelliteOpenLoop)
   __system::System = TestSatelliteOpenLoopSim__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 

@@ -3,8 +3,8 @@
 # Needs gcc with gcov, python3, and stock Julia 1.13 (`juliaup add release`) for cppcheck.
 #
 #     julia +dyad-3.6.0 --project=. scripts/check_flight_code.jl
-using SatelliteGNC
-const SG = SatelliteGNC
+using SatelliteGNCDemo
+const SG = SatelliteGNCDemo
 const RESULTS = mkpath(joinpath(pkgdir(SG), "results"))
 const CODE = SG.GENERATED_CODE
 

@@ -41,7 +41,7 @@ in its place.
 | `gyro_ok`         |                          | --  |
 | `command_ok`         |                          | --  |
 """
-@component function MeasurementScreen(; name = nothing, var"target0"=SatelliteGNC.attitude_quaternion(deg2rad(20), deg2rad(10), deg2rad(30)), var"gyro_limit"=Float64(10.0), __overrides = Dict{String, Any}())
+@component function MeasurementScreen(; name = nothing, var"target0"=SatelliteGNCDemo.attitude_quaternion(deg2rad(20), deg2rad(10), deg2rad(30)), var"gyro_limit"=Float64(10.0), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:

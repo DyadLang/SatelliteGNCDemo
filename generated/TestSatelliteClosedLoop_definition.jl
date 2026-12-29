@@ -53,15 +53,15 @@ The controller turns the spacecraft to 10, 5 and 15 degrees using true angles an
   __constants = Any[]
 
   ### Components
-  # Subcomponent sat of type SatelliteGNC.SatelliteBody
+  # Subcomponent sat of type SatelliteGNCDemo.SatelliteBody
   __sub_sat_overrides = __pop_subcomponent_overrides!(__overrides, "sat")
-  push!(__systems, @named sat = SatelliteGNC.SatelliteBody(; __overrides = __sub_sat_overrides))
-  # Subcomponent ctrl of type SatelliteGNC.AttitudeController
+  push!(__systems, @named sat = SatelliteGNCDemo.SatelliteBody(; __overrides = __sub_sat_overrides))
+  # Subcomponent ctrl of type SatelliteGNCDemo.AttitudeController
   __sub_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "ctrl")
-  push!(__systems, @named ctrl = SatelliteGNC.AttitudeController(; __overrides = __sub_ctrl_overrides))
-  # Subcomponent goal of type SatelliteGNC.StepCommand
+  push!(__systems, @named ctrl = SatelliteGNCDemo.AttitudeController(; __overrides = __sub_ctrl_overrides))
+  # Subcomponent goal of type SatelliteGNCDemo.StepCommand
   __sub_goal_overrides = __pop_subcomponent_overrides!(__overrides, "goal")
-  push!(__systems, @named goal = SatelliteGNC.StepCommand(; value=[0.1745, 0.0873, 0.2618], __overrides = __sub_goal_overrides))
+  push!(__systems, @named goal = SatelliteGNCDemo.StepCommand(; value=[0.1745, 0.0873, 0.2618], __overrides = __sub_goal_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -5,7 +5,7 @@
 
 
 using DyadInterface
-using SatelliteGNC: AbstractLiveViewAnalysisSpec, LiveViewAnalysisSpec
+using SatelliteGNCDemo: AbstractLiveViewAnalysisSpec, LiveViewAnalysisSpec
 @kwdef struct LiveViewAnalysis__Spec <: AbstractLiveViewAnalysisSpec
   name::Symbol = :LiveViewAnalysis
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()

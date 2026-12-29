@@ -53,12 +53,12 @@ A constant 0.1 N m about roll for 10 s, from rest: rate 0.1 rad/s, angle 0.5 rad
   __constants = Any[]
 
   ### Components
-  # Subcomponent sat of type SatelliteGNC.SatelliteBody
+  # Subcomponent sat of type SatelliteGNCDemo.SatelliteBody
   __sub_sat_overrides = __pop_subcomponent_overrides!(__overrides, "sat")
-  push!(__systems, @named sat = SatelliteGNC.SatelliteBody(; __overrides = __sub_sat_overrides))
-  # Subcomponent push of type SatelliteGNC.ConstantTorque
+  push!(__systems, @named sat = SatelliteGNCDemo.SatelliteBody(; __overrides = __sub_sat_overrides))
+  # Subcomponent push of type SatelliteGNCDemo.ConstantTorque
   __sub_push_overrides = __pop_subcomponent_overrides!(__overrides, "push")
-  push!(__systems, @named push = SatelliteGNC.ConstantTorque(; __overrides = __sub_push_overrides))
+  push!(__systems, @named push = SatelliteGNCDemo.ConstantTorque(; __overrides = __sub_push_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

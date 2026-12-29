@@ -55,18 +55,18 @@ measures; the controller closes the loop.
   __constants = Any[]
 
   ### Components
-  # Subcomponent profile of type SatelliteGNC.TrapezoidalProfile
+  # Subcomponent profile of type SatelliteGNCDemo.TrapezoidalProfile
   __sub_profile_overrides = __pop_subcomponent_overrides!(__overrides, "profile")
-  push!(__systems, @named profile = SatelliteGNC.TrapezoidalProfile(; __overrides = __sub_profile_overrides))
-  # Subcomponent obs of type SatelliteGNC.LuenbergerObserver
+  push!(__systems, @named profile = SatelliteGNCDemo.TrapezoidalProfile(; __overrides = __sub_profile_overrides))
+  # Subcomponent obs of type SatelliteGNCDemo.LuenbergerObserver
   __sub_obs_overrides = __pop_subcomponent_overrides!(__overrides, "obs")
-  push!(__systems, @named obs = SatelliteGNC.LuenbergerObserver(; __overrides = __sub_obs_overrides))
-  # Subcomponent ctrl of type SatelliteGNC.AttitudeController
+  push!(__systems, @named obs = SatelliteGNCDemo.LuenbergerObserver(; __overrides = __sub_obs_overrides))
+  # Subcomponent ctrl of type SatelliteGNCDemo.AttitudeController
   __sub_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "ctrl")
-  push!(__systems, @named ctrl = SatelliteGNC.AttitudeController(; __overrides = __sub_ctrl_overrides))
-  # Subcomponent sat of type SatelliteGNC.SatelliteBody
+  push!(__systems, @named ctrl = SatelliteGNCDemo.AttitudeController(; __overrides = __sub_ctrl_overrides))
+  # Subcomponent sat of type SatelliteGNCDemo.SatelliteBody
   __sub_sat_overrides = __pop_subcomponent_overrides!(__overrides, "sat")
-  push!(__systems, @named sat = SatelliteGNC.SatelliteBody(; __overrides = __sub_sat_overrides))
+  push!(__systems, @named sat = SatelliteGNCDemo.SatelliteBody(; __overrides = __sub_sat_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
