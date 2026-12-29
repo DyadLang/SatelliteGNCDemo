@@ -14,7 +14,7 @@ thrusters that can only push.
 ## The mission
 
 ```@dyadviewer
-entity = "SatelliteGNC.GeoMission"
+entity = "SatelliteGNCDemo.GeoMission"
 default = "diagram"
 height = "480px"
 ```
@@ -22,8 +22,8 @@ height = "480px"
 Fly it and check it against its requirements:
 
 ```@example satellitegnc
-using SatelliteGNC
-using SatelliteGNC: Simulator, fly, verify
+using SatelliteGNCDemo
+using SatelliteGNCDemo: Simulator, fly, verify
 
 flight = fly(Simulator())
 verify(flight)
@@ -35,7 +35,7 @@ verify(flight)
 observer supplies the turn rate that nobody measures:
 
 ```@dyadviewer
-entity = "SatelliteGNC.TestFullGNC"
+entity = "SatelliteGNCDemo.TestFullGNC"
 default = "diagram"
 height = "480px"
 ```

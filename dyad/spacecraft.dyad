@@ -225,7 +225,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/Spacecraft.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/Spacecraft.svg"},
     "labels": [
       {
         "label": "$(instance)",

@@ -124,9 +124,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type SatelliteGNC.TestGeoOrbit
+  # Subcomponent model of type SatelliteGNCDemo.TestGeoOrbit
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = SatelliteGNC.TestGeoOrbit(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = SatelliteGNCDemo.TestGeoOrbit(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -187,7 +187,7 @@ export GeoOrbit__System
   # Free motion around one geostationary orbit, 86164 s. The craft starts with its long
   # axis along the local vertical and turning once per orbit, which is the equilibrium
   # the gravity gradient holds, so it should finish as it started.
-  var"model"::Union{Nothing, System} = SatelliteGNC.TestGeoOrbit(; name=:TestGeoOrbit)
+  var"model"::Union{Nothing, System} = SatelliteGNCDemo.TestGeoOrbit(; name=:TestGeoOrbit)
   __system::System = GeoOrbit__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 

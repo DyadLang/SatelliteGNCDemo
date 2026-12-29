@@ -83,7 +83,7 @@ relations
   }
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/SkyView.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/SkyView.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -254,7 +254,7 @@ relations
   initial usable@(clk-1) = 0.0
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/StarTracker.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/StarTracker.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -349,7 +349,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/Gyro.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/Gyro.svg"},
     "labels": [
       {
         "label": "$(instance)",

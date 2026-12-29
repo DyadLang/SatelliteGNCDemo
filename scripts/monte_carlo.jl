@@ -12,8 +12,8 @@ const BACKEND = get(ARGS, 3, "generated")
 const OUT = joinpath(dirname(@__DIR__), "results")
 
 addprocs(WORKERS; exeflags = ["--project=$(Base.active_project())", "--threads=1"])
-@everywhere using SatelliteGNC
-@everywhere const SG = SatelliteGNC
+@everywhere using SatelliteGNCDemo
+@everywhere const SG = SatelliteGNCDemo
 @everywhere const BACKEND = $BACKEND
 # Each worker compiles the model once, then keeps it.
 @everywhere const SIMULATOR = SG.Simulator(; backend = BACKEND, duration = 160.0)

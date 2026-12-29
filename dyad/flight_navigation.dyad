@@ -200,7 +200,7 @@ component MeasurementScreen@[input clk extends Discrete]
     }
   }
   "Target until the ground sends another"
-  parameter target0::Real[4] = SatelliteGNC.attitude_quaternion(deg2rad(20), deg2rad(10), deg2rad(30))
+  parameter target0::Real[4] = SatelliteGNCDemo.attitude_quaternion(deg2rad(20), deg2rad(10), deg2rad(30))
   "Largest rate the gyro can report"
   parameter gyro_limit::AngularVelocity = 10.0
   variable tracker_norm::Real
@@ -249,7 +249,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/MeasurementScreen.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/MeasurementScreen.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -629,7 +629,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/AttitudeFilter.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/AttitudeFilter.svg"},
     "labels": [
       {
         "label": "$(instance)",

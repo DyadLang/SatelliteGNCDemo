@@ -1,4 +1,4 @@
-module SatelliteGNC
+module SatelliteGNCDemo
 
 using ModelingToolkit, Symbolics
 using ModelingToolkit: SciMLBase, ODEProblem, remake

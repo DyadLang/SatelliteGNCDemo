@@ -17,7 +17,7 @@ end
 
 include("test_internals.jl")
 
-@testset "`SatelliteGNC`" begin
+@testset "`SatelliteGNCDemo`" begin
 include("AttitudeController_test.jl")
 include("AttitudeError_test.jl")
 include("AttitudeFilter_test.jl")

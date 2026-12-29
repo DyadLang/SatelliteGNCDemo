@@ -19,11 +19,11 @@ end
 
 import BlockComponents
 let api = isdefined(BlockComponents, :__dyad_constructor_api) ? BlockComponents.__dyad_constructor_api : 1
-  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but SatelliteGNC requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated SatelliteGNC.")
+  api == 2 || error("BlockComponents was generated with Dyad constructor API version $api, but SatelliteGNCDemo requires version 2 (the `__overrides` dict override channel). Regenerate BlockComponents with the same Dyad compiler that generated SatelliteGNCDemo.")
 end
 import DiscreteComponents
 let api = isdefined(DiscreteComponents, :__dyad_constructor_api) ? DiscreteComponents.__dyad_constructor_api : 1
-  api == 2 || error("DiscreteComponents was generated with Dyad constructor API version $api, but SatelliteGNC requires version 2 (the `__overrides` dict override channel). Regenerate DiscreteComponents with the same Dyad compiler that generated SatelliteGNC.")
+  api == 2 || error("DiscreteComponents was generated with Dyad constructor API version $api, but SatelliteGNCDemo requires version 2 (the `__overrides` dict override channel). Regenerate DiscreteComponents with the same Dyad compiler that generated SatelliteGNCDemo.")
 end
 import DyadData
 import DyadInterface

@@ -121,7 +121,7 @@ relations
   mdot = push / (isp * 9.80665)
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/Thruster.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/Thruster.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -224,9 +224,9 @@ component ThrusterCluster
   "Control period (s)"
   parameter cycle::Time = 0.1
   "Mounting point of each jet (m)"
-  parameter mounts::Real[8, 3] = SatelliteGNC.jet_mounts()
+  parameter mounts::Real[8, 3] = SatelliteGNCDemo.jet_mounts()
   "Thrust direction of each jet"
-  parameter directions::Real[8, 3] = SatelliteGNC.jet_directions()
+  parameter directions::Real[8, 3] = SatelliteGNCDemo.jet_directions()
   "Thrust of each jet (N)"
   parameter thrusts::Real[8] = fill(0.5, 8)
   "Specific impulse (s)"
@@ -245,7 +245,7 @@ relations
   der(propellant) = jets[1].mdot + jets[2].mdot + jets[3].mdot + jets[4].mdot + jets[5].mdot + jets[6].mdot + jets[7].mdot + jets[8].mdot
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/ThrusterCluster.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/ThrusterCluster.svg"},
     "labels": [
       {
         "label": "$(instance)",

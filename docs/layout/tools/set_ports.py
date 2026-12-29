@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give every connector of the SatelliteGNC child components an icon placement.
+"""Give every connector of the SatelliteGNCDemo child components an icon placement.
 
 Each component has a canonical square instance size S (parent-diagram units).
 Port offsets are given in parent units from the top of the box, so with the
@@ -21,24 +21,24 @@ LABEL = 36     # rendered instance-label height, parent units
 SPECS = {
     'TrapezoidalProfile': dict(
         file='dyad/trajectory_profile.dyad', S=200,
-        icon='dyad://SatelliteGNC/TrapezoidalProfile.svg',
+        icon='dyad://SatelliteGNCDemo/TrapezoidalProfile.svg',
         right=[('angle_ref', 50), ('rate_ref', 100), ('accel_ref', 150)]),
     'SatelliteBody': dict(
         file='dyad/satellite_body.dyad', S=400,
-        icon='dyad://SatelliteGNC/SatelliteBody.svg',
+        icon='dyad://SatelliteGNCDemo/SatelliteBody.svg',
         left=[('tau_x', 150), ('tau_y', 200), ('tau_z', 250)],
         right=[('phi_out', 50), ('theta_out', 100), ('psi_out', 150),
                ('wx_out', 250), ('wy_out', 300), ('wz_out', 350)]),
     'LuenbergerObserver': dict(
         file='dyad/observer.dyad', S=400,
-        icon='dyad://SatelliteGNC/LuenbergerObserver.svg',
+        icon='dyad://SatelliteGNCDemo/LuenbergerObserver.svg',
         left=[('phi_meas', 50), ('theta_meas', 100), ('psi_meas', 150),
               ('tau_x', 250), ('tau_y', 300), ('tau_z', 350)],
         right=[('phi_hat', 50), ('theta_hat', 100), ('psi_hat', 150),
                ('wx_hat', 250), ('wy_hat', 300), ('wz_hat', 350)]),
     'AttitudeController': dict(
         file='dyad/attitude_controller.dyad', S=800,
-        icon='dyad://SatelliteGNC/AttitudeController.svg',
+        icon='dyad://SatelliteGNCDemo/AttitudeController.svg',
         # measurements on top (feedback wires come over the top of the diagram),
         # then the references grouped per axis (angle, rate, accel feed-forward)
         # so each TrapezoidalProfile block's three outputs stay together
@@ -50,20 +50,20 @@ SPECS = {
         right=[('tau_x', 350), ('tau_y', 400), ('tau_z', 450)]),
     'ThrusterAllocator': dict(
         file='dyad/thruster_allocator.dyad', S=500,
-        icon='dyad://SatelliteGNC/ThrusterAllocator.svg',
+        icon='dyad://SatelliteGNCDemo/ThrusterAllocator.svg',
         left=[('Fx_cmd', 100), ('Fy_cmd', 150), ('Fz_cmd', 200),
               ('tau_x_cmd', 300), ('tau_y_cmd', 350), ('tau_z_cmd', 400)],
         right=[('cmd1', 50), ('cmd2', 100), ('cmd3', 150), ('cmd4', 200),
                ('cmd5', 300), ('cmd6', 350), ('cmd7', 400), ('cmd8', 450)]),
     'ReactionJet': dict(
         file='dyad/reaction_jet.dyad', S=400,
-        icon='dyad://SatelliteGNC/ReactionJet.svg',
+        icon='dyad://SatelliteGNCDemo/ReactionJet.svg',
         left=[('cmd', 200)],
         right=[('fx_out', 50), ('fy_out', 100), ('fz_out', 150),
                ('tx_out', 250), ('ty_out', 300), ('tz_out', 350)]),
     'SatelliteBody6DOF': dict(
         file='dyad/satellite_body_6dof.dyad', S=700,
-        icon='dyad://SatelliteGNC/SatelliteBody6DOF.svg',
+        icon='dyad://SatelliteGNCDemo/SatelliteBody6DOF.svg',
         left=[('tau_x', 150), ('tau_y', 200), ('tau_z', 250),
               ('fx', 450), ('fy', 500), ('fz', 550)],
         right=[('phi_out', 50), ('theta_out', 100), ('psi_out', 150),

@@ -20,7 +20,7 @@ software stops the spin, turns the craft to its target and holds it there.
 | `outage_start`         | Start of a star tracker outage; never, by default                         | s  |   1e9 |
 | `outage_stop`         | End of the outage                         | s  |   1e9 |
 """
-@component function GeoMission(; name = nothing, var"backend"="generated", var"attitude0"=SatelliteGNC.attitude_quaternion(-0.4, 0.3, 0.9), var"rate0"=[0.03, -0.04, 0.05], var"outage_start"=Float64(1000000000.0), var"outage_stop"=Float64(1000000000.0), __overrides = Dict{String, Any}())
+@component function GeoMission(; name = nothing, var"backend"="generated", var"attitude0"=SatelliteGNCDemo.attitude_quaternion(-0.4, 0.3, 0.9), var"rate0"=[0.03, -0.04, 0.05], var"outage_start"=Float64(1000000000.0), var"outage_stop"=Float64(1000000000.0), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -83,40 +83,40 @@ software stops the spin, turns the craft to its target and holds it there.
   __constants = Any[]
 
   ### Components
-  # Subcomponent sat of type SatelliteGNC.Spacecraft
+  # Subcomponent sat of type SatelliteGNCDemo.Spacecraft
   __sub_sat_overrides = __pop_subcomponent_overrides!(__overrides, "sat")
-  push!(__systems, @named sat = SatelliteGNC.Spacecraft(; __overrides = __sub_sat_overrides))
-  # Subcomponent sun of type SatelliteGNC.SolarPressure
+  push!(__systems, @named sat = SatelliteGNCDemo.Spacecraft(; __overrides = __sub_sat_overrides))
+  # Subcomponent sun of type SatelliteGNCDemo.SolarPressure
   __sub_sun_overrides = __pop_subcomponent_overrides!(__overrides, "sun")
-  push!(__systems, @named sun = SatelliteGNC.SolarPressure(; __overrides = __sub_sun_overrides))
-  # Subcomponent tracker of type SatelliteGNC.StarTracker
+  push!(__systems, @named sun = SatelliteGNCDemo.SolarPressure(; __overrides = __sub_sun_overrides))
+  # Subcomponent tracker of type SatelliteGNCDemo.StarTracker
   __sub_tracker_overrides = __pop_subcomponent_overrides!(__overrides, "tracker")
-  push!(__systems, @named tracker = SatelliteGNC.StarTracker(; __overrides = __sub_tracker_overrides))
-  # Subcomponent sky of type SatelliteGNC.SkyView
+  push!(__systems, @named tracker = SatelliteGNCDemo.StarTracker(; __overrides = __sub_tracker_overrides))
+  # Subcomponent sky of type SatelliteGNCDemo.SkyView
   __sub_sky_overrides = __pop_subcomponent_overrides!(__overrides, "sky")
-  push!(__systems, @named sky = SatelliteGNC.SkyView(; outage_start=outage_start, outage_stop=outage_stop, __overrides = __sub_sky_overrides))
-  # Subcomponent gyro of type SatelliteGNC.Gyro
+  push!(__systems, @named sky = SatelliteGNCDemo.SkyView(; outage_start=outage_start, outage_stop=outage_stop, __overrides = __sub_sky_overrides))
+  # Subcomponent gyro of type SatelliteGNCDemo.Gyro
   __sub_gyro_overrides = __pop_subcomponent_overrides!(__overrides, "gyro")
-  push!(__systems, @named gyro = SatelliteGNC.Gyro(; __overrides = __sub_gyro_overrides))
-  # Subcomponent computer of type SatelliteGNC.FlightComputer
+  push!(__systems, @named gyro = SatelliteGNCDemo.Gyro(; __overrides = __sub_gyro_overrides))
+  # Subcomponent computer of type SatelliteGNCDemo.FlightComputer
   __sub_computer_overrides = __pop_subcomponent_overrides!(__overrides, "computer")
   if backend != "model"
-    push!(__systems, @named computer = SatelliteGNC.FlightComputer(; __symbol_overrides(__sub_computer_overrides)...))
+    push!(__systems, @named computer = SatelliteGNCDemo.FlightComputer(; __symbol_overrides(__sub_computer_overrides)...))
   end
-  # Subcomponent software of type SatelliteGNC.FlightSoftware
+  # Subcomponent software of type SatelliteGNCDemo.FlightSoftware
   __sub_software_overrides = __pop_subcomponent_overrides!(__overrides, "software")
   if backend == "model"
-    push!(__systems, @named software = SatelliteGNC.FlightSoftware(; __overrides = __sub_software_overrides))
+    push!(__systems, @named software = SatelliteGNCDemo.FlightSoftware(; __overrides = __sub_software_overrides))
   end
   # Subcomponent cycle of type DiscreteComponents.PeriodicClock
   __sub_cycle_overrides = __pop_subcomponent_overrides!(__overrides, "cycle")
   push!(__systems, @named cycle = DiscreteComponents.PeriodicClock(; dt=0.1, __symbol_overrides(__sub_cycle_overrides)...))
-  # Subcomponent valves of type SatelliteGNC.SignalHold
+  # Subcomponent valves of type SatelliteGNCDemo.SignalHold
   __sub_valves_overrides = __pop_subcomponent_overrides!(__overrides, "valves")
-  push!(__systems, @named valves = SatelliteGNC.SignalHold(; n=8, __symbol_overrides(__sub_valves_overrides)...))
-  # Subcomponent thrusters of type SatelliteGNC.ThrusterCluster
+  push!(__systems, @named valves = SatelliteGNCDemo.SignalHold(; n=8, __symbol_overrides(__sub_valves_overrides)...))
+  # Subcomponent thrusters of type SatelliteGNCDemo.ThrusterCluster
   __sub_thrusters_overrides = __pop_subcomponent_overrides!(__overrides, "thrusters")
-  push!(__systems, @named thrusters = SatelliteGNC.ThrusterCluster(; __overrides = __sub_thrusters_overrides))
+  push!(__systems, @named thrusters = SatelliteGNCDemo.ThrusterCluster(; __overrides = __sub_thrusters_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

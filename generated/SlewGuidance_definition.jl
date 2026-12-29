@@ -179,15 +179,15 @@ reference is the estimate itself; in settle and hold it is the target, at rest.
   __constants = Any[]
 
   ### Components
-  # Subcomponent plan of type SatelliteGNC.AttitudeError
+  # Subcomponent plan of type SatelliteGNCDemo.AttitudeError
   __sub_plan_overrides = __pop_subcomponent_overrides!(__overrides, "plan")
-  push!(__systems, @named plan = SatelliteGNC.AttitudeError(; __overrides = __sub_plan_overrides))
-  # Subcomponent turned of type SatelliteGNC.RotationQuaternion
+  push!(__systems, @named plan = SatelliteGNCDemo.AttitudeError(; __overrides = __sub_plan_overrides))
+  # Subcomponent turned of type SatelliteGNCDemo.RotationQuaternion
   __sub_turned_overrides = __pop_subcomponent_overrides!(__overrides, "turned")
-  push!(__systems, @named turned = SatelliteGNC.RotationQuaternion(; __overrides = __sub_turned_overrides))
-  # Subcomponent along of type SatelliteGNC.QuaternionProduct
+  push!(__systems, @named turned = SatelliteGNCDemo.RotationQuaternion(; __overrides = __sub_turned_overrides))
+  # Subcomponent along of type SatelliteGNCDemo.QuaternionProduct
   __sub_along_overrides = __pop_subcomponent_overrides!(__overrides, "along")
-  push!(__systems, @named along = SatelliteGNC.QuaternionProduct(; __overrides = __sub_along_overrides))
+  push!(__systems, @named along = SatelliteGNCDemo.QuaternionProduct(; __overrides = __sub_along_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

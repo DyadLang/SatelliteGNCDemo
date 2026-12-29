@@ -17,7 +17,7 @@ Jets 1-4 and 5-8 sit at opposite corners and push opposite ways, so each pair
 | Name         | Description                         | Units  |   Default value |
 | ------------ | ----------------------------------- | ------ | --------------- |
 | `cycle`         | Control period (s)                         | s  |   0.1 |
-| `mounts`         | Mounting point of each jet (m)                         | --  |   SatelliteGNC.jet_mounts() |
+| `mounts`         | Mounting point of each jet (m)                         | --  |   SatelliteGN...et_mounts() |
 | `directions`         | Thrust direction of each jet                         | --  |   SatelliteGN...irections() |
 | `thrusts`         | Thrust of each jet (N)                         | --  |   fill(0.5, 8) |
 | `isp`         | Specific impulse (s)                         | --  |   180.0 |
@@ -34,7 +34,7 @@ Jets 1-4 and 5-8 sit at opposite corners and push opposite ways, so each pair
 | ------------ | ----------------------------------- | ------ |
 | `propellant`         | Propellant used so far                         | kg  |
 """
-@component function ThrusterCluster(; name = nothing, var"cycle"=0.1, var"mounts"=SatelliteGNC.jet_mounts(), var"directions"=SatelliteGNC.jet_directions(), var"thrusts"=fill(0.5, 8), var"isp"=Float64(180.0), __overrides = Dict{String, Any}())
+@component function ThrusterCluster(; name = nothing, var"cycle"=0.1, var"mounts"=SatelliteGNCDemo.jet_mounts(), var"directions"=SatelliteGNCDemo.jet_directions(), var"thrusts"=fill(0.5, 8), var"isp"=Float64(180.0), __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -107,11 +107,11 @@ Jets 1-4 and 5-8 sit at opposite corners and push opposite ways, so each pair
   __constants = Any[]
 
   ### Components
-  # Subcomponent jets of type SatelliteGNC.Thruster
+  # Subcomponent jets of type SatelliteGNCDemo.Thruster
   __sub_jets_overrides = __pop_subcomponent_overrides!(__overrides, "jets")
   jets = System[]
   for j in 1:8
-    push!(jets, SatelliteGNC.Thruster(; mount=ModelingToolkit.default_to_parentscope([mounts[j, 1], mounts[j, 2], mounts[j, 3]]), direction=ModelingToolkit.default_to_parentscope([directions[j, 1], directions[j, 2], directions[j, 3]]), thrust=ModelingToolkit.default_to_parentscope(thrusts[j]), isp=ModelingToolkit.default_to_parentscope(isp), name=Symbol("jets", "⸺", j), __overrides = __sub_jets_overrides))
+    push!(jets, SatelliteGNCDemo.Thruster(; mount=ModelingToolkit.default_to_parentscope([mounts[j, 1], mounts[j, 2], mounts[j, 3]]), direction=ModelingToolkit.default_to_parentscope([directions[j, 1], directions[j, 2], directions[j, 3]]), thrust=ModelingToolkit.default_to_parentscope(thrusts[j]), isp=ModelingToolkit.default_to_parentscope(isp), name=Symbol("jets", "⸺", j), __overrides = __sub_jets_overrides))
   end
   append!(__systems, jets)
 

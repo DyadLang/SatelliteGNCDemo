@@ -5,7 +5,7 @@
 
 
 using DyadInterface
-using SatelliteGNC: AbstractLiveViewAnalysisSpec, LiveViewAnalysisSpec
+using SatelliteGNCDemo: AbstractLiveViewAnalysisSpec, LiveViewAnalysisSpec
 @component function FlyLive__System(; name = nothing, var"speed"=5.0, var"port"=8321, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
@@ -60,9 +60,9 @@ using SatelliteGNC: AbstractLiveViewAnalysisSpec, LiveViewAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type SatelliteGNC.GeoMission
+  # Subcomponent model of type SatelliteGNCDemo.GeoMission
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = SatelliteGNC.GeoMission(; backend="generated", __overrides = __sub_model_overrides))
+  push!(__systems, @named model = SatelliteGNCDemo.GeoMission(; backend="generated", __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -90,7 +90,7 @@ export FlyLive__System
   var"port"::Int = 8321
   # A 60 kg satellite in geostationary orbit, just released and tumbling. The flight
   # software stops the spin, turns the craft to its target and holds it there.
-  var"model"::Union{Nothing, System} = SatelliteGNC.GeoMission(; name=:GeoMission, backend="generated")
+  var"model"::Union{Nothing, System} = SatelliteGNCDemo.GeoMission(; name=:GeoMission, backend="generated")
   __system::System = FlyLive__System(; name, var"speed"=var"speed", var"port"=var"port")
 end
 

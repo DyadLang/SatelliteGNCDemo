@@ -200,7 +200,7 @@ external component FlightComputer@[input clk extends Discrete]
 relations
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/FlightComputer.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/FlightComputer.svg"},
     "labels": [
       {
         "label": "$(instance)",

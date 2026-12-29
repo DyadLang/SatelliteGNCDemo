@@ -116,12 +116,12 @@ answer while `clear` is 0.
     push!(noise, DiscreteComponents.NormalNoise(; sigma=ModelingToolkit.default_to_parentscope(sigma / 2), seed=ModelingToolkit.default_to_parentscope(8 * seed + i), name=Symbol("noise", "⸺", i), __overrides = __sub_noise_overrides))
   end
   append!(__systems, noise)
-  # Subcomponent sky of type SatelliteGNC.SignalSampler
+  # Subcomponent sky of type SatelliteGNCDemo.SignalSampler
   __sub_sky_overrides = __pop_subcomponent_overrides!(__overrides, "sky")
-  push!(__systems, @named sky = SatelliteGNC.SignalSampler(; n=4, __symbol_overrides(__sub_sky_overrides)...))
-  # Subcomponent look of type SatelliteGNC.SignalSampler
+  push!(__systems, @named sky = SatelliteGNCDemo.SignalSampler(; n=4, __symbol_overrides(__sub_sky_overrides)...))
+  # Subcomponent look of type SatelliteGNCDemo.SignalSampler
   __sub_look_overrides = __pop_subcomponent_overrides!(__overrides, "look")
-  push!(__systems, @named look = SatelliteGNC.SignalSampler(; n=1, __symbol_overrides(__sub_look_overrides)...))
+  push!(__systems, @named look = SatelliteGNCDemo.SignalSampler(; n=1, __symbol_overrides(__sub_look_overrides)...))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

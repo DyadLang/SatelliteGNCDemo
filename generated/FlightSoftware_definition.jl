@@ -81,24 +81,24 @@ It has the same connectors as `FlightComputer`, so either can fly the mission.
   __constants = Any[]
 
   ### Components
-  # Subcomponent screen of type SatelliteGNC.MeasurementScreen
+  # Subcomponent screen of type SatelliteGNCDemo.MeasurementScreen
   __sub_screen_overrides = __pop_subcomponent_overrides!(__overrides, "screen")
-  push!(__systems, @named screen = SatelliteGNC.MeasurementScreen(; __overrides = __sub_screen_overrides))
-  # Subcomponent navigation of type SatelliteGNC.AttitudeFilter
+  push!(__systems, @named screen = SatelliteGNCDemo.MeasurementScreen(; __overrides = __sub_screen_overrides))
+  # Subcomponent navigation of type SatelliteGNCDemo.AttitudeFilter
   __sub_navigation_overrides = __pop_subcomponent_overrides!(__overrides, "navigation")
-  push!(__systems, @named navigation = SatelliteGNC.AttitudeFilter(; __overrides = __sub_navigation_overrides))
-  # Subcomponent modes of type SatelliteGNC.ModeLogic
+  push!(__systems, @named navigation = SatelliteGNCDemo.AttitudeFilter(; __overrides = __sub_navigation_overrides))
+  # Subcomponent modes of type SatelliteGNCDemo.ModeLogic
   __sub_modes_overrides = __pop_subcomponent_overrides!(__overrides, "modes")
-  push!(__systems, @named modes = SatelliteGNC.ModeLogic(; __overrides = __sub_modes_overrides))
-  # Subcomponent guidance of type SatelliteGNC.SlewGuidance
+  push!(__systems, @named modes = SatelliteGNCDemo.ModeLogic(; __overrides = __sub_modes_overrides))
+  # Subcomponent guidance of type SatelliteGNCDemo.SlewGuidance
   __sub_guidance_overrides = __pop_subcomponent_overrides!(__overrides, "guidance")
-  push!(__systems, @named guidance = SatelliteGNC.SlewGuidance(; __overrides = __sub_guidance_overrides))
-  # Subcomponent control of type SatelliteGNC.AttitudeTracker
+  push!(__systems, @named guidance = SatelliteGNCDemo.SlewGuidance(; __overrides = __sub_guidance_overrides))
+  # Subcomponent control of type SatelliteGNCDemo.AttitudeTracker
   __sub_control_overrides = __pop_subcomponent_overrides!(__overrides, "control")
-  push!(__systems, @named control = SatelliteGNC.AttitudeTracker(; __overrides = __sub_control_overrides))
-  # Subcomponent allocator of type SatelliteGNC.PulseAllocator
+  push!(__systems, @named control = SatelliteGNCDemo.AttitudeTracker(; __overrides = __sub_control_overrides))
+  # Subcomponent allocator of type SatelliteGNCDemo.PulseAllocator
   __sub_allocator_overrides = __pop_subcomponent_overrides!(__overrides, "allocator")
-  push!(__systems, @named allocator = SatelliteGNC.PulseAllocator(; __overrides = __sub_allocator_overrides))
+  push!(__systems, @named allocator = SatelliteGNCDemo.PulseAllocator(; __overrides = __sub_allocator_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

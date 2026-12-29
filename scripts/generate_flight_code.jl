@@ -4,8 +4,8 @@
 #     julia +dyad-3.6.0 --project=. scripts/generate_flight_code.jl
 #
 # With a folder as its argument it writes the C there and compiles nothing.
-using SatelliteGNC
-const SG = SatelliteGNC
+using SatelliteGNCDemo
+const SG = SatelliteGNCDemo
 
 folder = SG.generate_flight_code(isempty(ARGS) ? SG.GENERATED_CODE : ARGS[1])
 println("Wrote ", join(readdir(folder), ", "), " to ", folder)

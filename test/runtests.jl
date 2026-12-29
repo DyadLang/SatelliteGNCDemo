@@ -1,6 +1,6 @@
-using SatelliteGNC
+using SatelliteGNCDemo
 using Test
-const SG = SatelliteGNC
+const SG = SatelliteGNCDemo
 
 include("../generated/tests.jl")
 

@@ -5,8 +5,8 @@
 
 
 __dyad_run_test_case!(
-  SatelliteGNC.TestFullGNC,
-  "case1 for SatelliteGNC.TestFullGNC";
+  SatelliteGNCDemo.TestFullGNC,
+  "case1 for SatelliteGNCDemo.TestFullGNC";
   case_name="case1",
   component_stem="TestFullGNC",
   module_path=String[],

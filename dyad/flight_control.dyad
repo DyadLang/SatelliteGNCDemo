@@ -217,7 +217,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/AttitudeTracker.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/AttitudeTracker.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -348,7 +348,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/PulseAllocator.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/PulseAllocator.svg"},
     "labels": [
       {
         "label": "$(instance)",

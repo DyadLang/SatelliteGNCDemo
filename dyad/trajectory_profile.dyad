@@ -83,13 +83,13 @@ component TrapezoidalProfile
   parameter a_max::AngularAcceleration = 0.00873
 relations
   for i in 1:3
-    angle[i] = SatelliteGNC.trapz_angle_ref(time, target[i], w_max, a_max)
-    rate[i] = SatelliteGNC.trapz_rate_ref(time, target[i], w_max, a_max)
-    accel[i] = SatelliteGNC.trapz_accel_ref(time, target[i], w_max, a_max)
+    angle[i] = SatelliteGNCDemo.trapz_angle_ref(time, target[i], w_max, a_max)
+    rate[i] = SatelliteGNCDemo.trapz_rate_ref(time, target[i], w_max, a_max)
+    accel[i] = SatelliteGNCDemo.trapz_accel_ref(time, target[i], w_max, a_max)
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/TrapezoidalProfile.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/TrapezoidalProfile.svg"},
     "labels": [
       {
         "label": "$(instance)",

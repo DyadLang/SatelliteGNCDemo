@@ -244,7 +244,7 @@ relations
   count@clk = ifelse(mode@clk == last, ifelse(ok > 0.5, count@(clk-1) + 1, 0.0), 0.0)
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/ModeLogic.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/ModeLogic.svg"},
     "labels": [
       {
         "label": "$(instance)",
@@ -552,7 +552,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/SlewGuidance.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/SlewGuidance.svg"},
     "labels": [
       {
         "label": "$(instance)",

@@ -100,9 +100,9 @@ at `a_max`, coasts at `w_max`, then slows to a stop at its target.
 
   ### Control Structures
   for i in 1:3
-    push!(__eqs, angle[i] ~ SatelliteGNC.trapz_angle_ref(t, target[i], w_max, a_max))
-    push!(__eqs, rate[i] ~ SatelliteGNC.trapz_rate_ref(t, target[i], w_max, a_max))
-    push!(__eqs, accel[i] ~ SatelliteGNC.trapz_accel_ref(t, target[i], w_max, a_max))
+    push!(__eqs, angle[i] ~ SatelliteGNCDemo.trapz_angle_ref(t, target[i], w_max, a_max))
+    push!(__eqs, rate[i] ~ SatelliteGNCDemo.trapz_rate_ref(t, target[i], w_max, a_max))
+    push!(__eqs, accel[i] ~ SatelliteGNCDemo.trapz_accel_ref(t, target[i], w_max, a_max))
   end
 
   # Return completely constructed System

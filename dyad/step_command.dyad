@@ -82,7 +82,7 @@ relations
   end
 metadata {
   "Dyad": {
-    "icons": {"default": "dyad://SatelliteGNC/StepCommand.svg"},
+    "icons": {"default": "dyad://SatelliteGNCDemo/StepCommand.svg"},
     "labels": [
       {
         "label": "$(instance)",

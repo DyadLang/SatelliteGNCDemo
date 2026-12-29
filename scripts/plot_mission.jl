@@ -1,8 +1,8 @@
 # Flies the nominal mission and draws docs/images/mission.png.
 #
 #     julia +dyad-3.6.0 --project=. scripts/plot_mission.jl
-using SatelliteGNC, LinearAlgebra, Plots
-using SatelliteGNC: Simulator, fly, verify, passed, modes, angle_between
+using SatelliteGNCDemo, LinearAlgebra, Plots
+using SatelliteGNCDemo: Simulator, fly, verify, passed, modes, angle_between
 
 gr()
 flight = fly(Simulator(duration = 80.0))

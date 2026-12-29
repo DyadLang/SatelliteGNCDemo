@@ -124,9 +124,9 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   __constants = Any[]
 
   ### Components
-  # Subcomponent model of type SatelliteGNC.TestSatelliteClosedLoop
+  # Subcomponent model of type SatelliteGNCDemo.TestSatelliteClosedLoop
   __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = SatelliteGNC.TestSatelliteClosedLoop(; __overrides = __sub_model_overrides))
+  push!(__systems, @named model = SatelliteGNCDemo.TestSatelliteClosedLoop(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -185,7 +185,7 @@ export TestSatelliteClosedLoopSim__System
   # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
   var"inline_linear_sccs"::Bool = true
   # The controller turns the spacecraft to 10, 5 and 15 degrees using true angles and rates.
-  var"model"::Union{Nothing, System} = SatelliteGNC.TestSatelliteClosedLoop(; name=:TestSatelliteClosedLoop)
+  var"model"::Union{Nothing, System} = SatelliteGNCDemo.TestSatelliteClosedLoop(; name=:TestSatelliteClosedLoop)
   __system::System = TestSatelliteClosedLoopSim__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 
