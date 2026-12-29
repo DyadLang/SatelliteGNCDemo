@@ -4,6 +4,7 @@
 const LIVE_PAGES = Dict(
     "/" => ("index.html", "text/html; charset=utf-8"),
     "/view.js" => ("view.js", "text/javascript"),
+    "/scene.js" => ("scene.js", "text/javascript"),
     "/three.js" => ("three.js", "text/javascript"),
     "/land.json" => ("land.json", "application/json"))
 
