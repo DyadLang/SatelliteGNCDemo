@@ -11,6 +11,15 @@ include("../generated/tests.jl")
     @test hypot(r[1] - 42164170, r[2], r[3]) < 1000       # metres
 end
 
+@testset "Angle between two attitudes" begin
+    axis = SG.normalize(SG.Vec3(1, -2, 3))
+    for angle in (1e-6, 0.1, 52.0, 150.0, 180.0)
+        @test SG.angle_between(SG.TARGET, SG.qmul(SG.TARGET, SG.turn(deg2rad(angle), axis))) ≈ angle rtol = 1e-6
+    end
+    @test SG.angle_between(SG.TARGET, SG.qmul(SG.TARGET, SG.turn(deg2rad(200), axis))) ≈ 160      # the short way
+    @test SG.angle_between(SG.TARGET, -SG.TARGET) < 1e-6                                       # the same attitude
+end
+
 simulator = SG.Simulator(duration = 160.0)
 nominal = SG.fly(simulator)
 same(a, b) = a.telemetry == b.telemetry && a.attitude == b.attitude && a.rate == b.rate
