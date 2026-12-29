@@ -6,7 +6,7 @@
 
 *Recorded from the live view, at about 9 times real time. [Fly it yourself](#fly-it-live).*
 
-<!-- story:start sources=9873bf333fc0 body=026e0773e495 - generated from deck/deck.json; edit that and build the deck again -->
+<!-- story:start sources=179e9ce3dcb2 body=026e0773e495 - generated from deck/deck.json; edit that and build the deck again -->
 **Satellite Attitude Control: Effect of the Turn Rate.** One Dyad model of the satellite, its sensors and its flight software.
 
 ## Problem
