@@ -6,19 +6,75 @@
 
 *Recorded from the live view, at about 9 times real time. [Fly it yourself](#fly-it-live).*
 
-A small geostationary satellite has just been released and is tumbling. Its flight
-software has to stop the spin, turn it to face its target and hold it there, using
-eight small thrusters that can only push.
+<!-- story:start sources=9873bf333fc0 body=026e0773e495 - generated from deck/deck.json; edit that and build the deck again -->
+**Satellite Attitude Control: Effect of the Turn Rate.** One Dyad model of the satellite, its sensors and its flight software.
 
-The flight software is designed as Dyad blocks and turned into C. That C is compiled and
-flown in the simulation, and checked against the blocks it came from:
+## Problem
 
-- **The simulated satellite** is a Dyad model: orbit, tumbling, sunlight pushing on the
-  panels, thrusters with a shortest possible pulse, and sensors with noise and offsets.
-- **The flight software** is a second Dyad model, `FlightSoftware`, that runs ten times a
-  second. Dyad's compiler writes it out as plain C.
-- **The requirements** are code too. Each one is checked on a thousand randomly varied
-  satellites.
+The satellite turned too fast for its camera (the star tracker). Above 4.01°/s, the star tracker cannot measure direction. After 5 s without a measurement, the flight software stops the turn. A lower turn rate prevents the stop, but the turn takes more time.
+
+`t_turn = θ / ω_max + ω_max / α`
+
+Time t_turn, angle θ, turn rate limit ω_max and acceleration α. The equation does not include the star tracker.
+
+**Significance**
+
+- **Loss of direction.** Without the star tracker, the software uses only the gyro, which measures turn rate. The error of the calculated direction increases with time.
+- **Propellant.** Each stop and each new start uses propellant from a fixed supply.
+- **Late discovery.** A test of the turn alone does not show the stop. The sensor and the software cause it together.
+
+**Requirement:** Select the turn rate limit (2, 3, 4 or 5°/s) with the shortest 153° turn, below 4.01°/s and with no stop. Random missions meet six limits.
+
+## Model and analyses
+
+**Satellite mission.** A 60 kg satellite with a star tracker, a gyro, eight thrusters and sunlight. The flight software operates 10 times each second.
+
+![Satellite mission diagram](media/diagrams/GeoMission.png)
+
+**Flight software.** Clocked blocks for navigation, modes, guidance and control. Dyad makes the C code from these blocks.
+
+![Flight software diagram](media/diagrams/FlightSoftware.png)
+
+1. **Turn rate study:** A 153° turn with a limit of 2, 3, 4 and 5°/s, and 200 random missions for each limit.
+2. **Standard mission:** A 52° turn with a limit of 2°/s, with and without a loss of the star tracker.
+3. **Random missions:** 1,000 missions at 3°/s, flown by the C code, with random mass, sensor errors and release.
+4. **Free rotation:** Comparison with the exact solution for 10 minutes.
+
+## Live demonstration
+
+Do this in the dashboard:
+
+> Run the analysis FlyLive. Select Release again. When the clock shows 0:15, select Blind star tracker for 20 s.
+
+**Before.** The star tracker operates during the full turn.
+
+**After.** Saved result. After 5 s without the star tracker, the software stops the turn. When the star tracker operates again, the turn continues.
+
+## Verification
+
+At 3°/s, all 1,000 random missions met the six limits.
+
+| Result | Value |
+|---|---|
+| Highest turn rate during a turn (max 4.01) | 3.06 °/s |
+| Largest propellant use (max 20) | 7.3 g |
+
+**Reference:** Free rotation agrees with the exact solution to 0.000001° after 10 minutes.
+
+**Limits:** Simulation of a rigid satellite, with no comparison with flight data. The C code is not qualified for flight.
+
+## Conclusion
+
+**Of the four limits, 3°/s gives the shortest 153° turn that meets the requirement.**
+
+| Result | Value |
+|---|---|
+| On target at 3°/s. At 5°/s, the satellite is on target after 72 s. | 63 s |
+| Propellant at 3°/s. The turn at 5°/s uses 15.6 g. | 4.7 g |
+| Random missions at 3°/s that met all six mission limits, of 1,000 | 1,000 |
+
+A higher limit does not always give an earlier arrival, because the star tracker loses the stars and the software stops the turn. At 4°/s, the satellite is on target after 52 s, but its turn rate is more than the star tracker limit. One model of the sensor and the software shows this effect during design. The study is for a rigid satellite.
+<!-- story:end -->
 
 Built with [Dyad](https://help.juliahub.com/dyad).
 
@@ -35,7 +91,19 @@ Built with [Dyad](https://help.juliahub.com/dyad).
 
 3. Open the `SatelliteGNCDemo` folder in Dyad Studio. This demo needs Dyad 3.6.
 
-For a quick tour first, download the [slides](./docs/demo-deck.html) and open them in a browser.
+For a tour first, download the [slides](./docs/demo-deck.html) and open them in a browser.
+
+The turn rate limit is `slew_rate` in `dyad/flight_guidance.dyad`. It is 2°/s in this repository.
+To fly another limit, change it, then follow [From Dyad blocks to flight code](#from-dyad-blocks-to-flight-code).
+
+The 153° turn of the turn rate study starts from another attitude than the default mission:
+
+```julia
+using SatelliteGNCDemo: Simulator, fly, verify, MissionTruth, ReleaseTruth, TARGET, Vec3, qmul, turn
+
+start = qmul(TARGET, turn(deg2rad(150), Vec3(0, 0, 1)))
+verify(fly(Simulator(duration = 160.0), MissionTruth(release = ReleaseTruth(attitude = start))))
+```
 
 ## Start with the simple loop
 
@@ -50,9 +118,7 @@ beside the real one, so the controller can damp a spin nobody measures.
 
 ## The full mission
 
-`GeoAcquisition` runs `GeoMission`:
-
-![Sensors, flight computer, valves, thrusters and spacecraft](./docs/layout/GeoMission.png)
+`GeoAcquisition` runs `GeoMission`, which has these parts:
 
 | Component | What it models |
 |---|---|
@@ -99,8 +165,6 @@ computer only. If you work on a remote machine, forward port 8321.
 
 ## From Dyad blocks to flight code
 
-![Screening, navigation, modes, guidance, control and thruster allocation](./docs/layout/FlightSoftware.png)
-
 Each cycle, `FlightSoftware` rejects bad measurements, estimates attitude and gyro offset
 with a Kalman filter, picks a mode (detumble, slew, settle, hold or safe), plans the turn,
 computes the torque and shares it among the eight jets.
@@ -139,7 +203,7 @@ Simulator(backend = "generated")   # the C made from them: software-in-the-loop 
 rule 14.4, conditions the checker does not recognise as Boolean. The other is rule 8.7, about
 the default parameters being visible to other files. None has been formally justified.
 
-## Results
+## Results at the default limit of 2°/s
 
 The nominal mission:
 
