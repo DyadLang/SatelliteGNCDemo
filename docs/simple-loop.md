@@ -1,7 +1,7 @@
 # The simple loop: attitude control with ideal torque
 
 These notes cover `TestFullGNC`. The full mission is described in
-[`docs/algorithm_description.md`](./docs/algorithm_description.md).
+[`algorithm_description.md`](./algorithm_description.md).
 
 ## Overview
 

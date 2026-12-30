@@ -1,7 +1,7 @@
 # How the flight software and its test satellite work
 
 This describes the full mission, `GeoMission`. The simple loop is in
-[`notes.md`](../notes.md).
+[`simple-loop.md`](./simple-loop.md).
 
 ## The satellite (`dyad/`)
 
