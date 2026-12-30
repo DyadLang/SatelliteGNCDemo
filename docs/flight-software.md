@@ -12,7 +12,7 @@ thrusters. It shows guidance, navigation and control as four blocks:
 
 A Luenberger observer estimates how fast the craft turns by running a small model of it
 beside the real one, so the controller can damp a spin nobody measures.
-[`notes.md`](../notes.md) explains the design.
+[`simple-loop.md`](./simple-loop.md) explains the design.
 
 ## The full mission
 
