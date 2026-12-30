@@ -50,5 +50,8 @@ const TARGET = euler321(deg2rad(20), deg2rad(10), deg2rad(30))
 "`euler321` as a plain vector, for Dyad parameters."
 attitude_quaternion(phi, theta, psi) = Vector(euler321(phi, theta, psi))
 
-"Small-angle rotation from `a` to `b`, taking the short way round, degrees."
-angle_between(a, b) = rad2deg(2 * norm(qmul(qconj(a), b)[SVector(1, 2, 3)]))
+"Rotation from `a` to `b`, taking the short way round, degrees."
+function angle_between(a, b)
+    d = qmul(qconj(a), b)
+    rad2deg(2 * atan(norm(d[SVector(1, 2, 3)]), abs(d[4])))
+end
