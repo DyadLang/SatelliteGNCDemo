@@ -110,7 +110,7 @@ blocks, and checks that the jets deliver the torque requested. CI runs these tes
   at the default limit
 - [`docs/algorithm_description.md`](./docs/algorithm_description.md): the equations and
   numbers behind each part of the flight software
-- [`notes.md`](./notes.md): the simple loop
+- [`docs/simple-loop.md`](./docs/simple-loop.md): the simple loop
 - The live view uses [three.js](https://threejs.org) (MIT) and coastlines from
   [Natural Earth](https://www.naturalearthdata.com) (public domain)
 - [`docs/layout/LAYOUT_NOTES.md`](./docs/layout/LAYOUT_NOTES.md): how the diagrams are laid out
